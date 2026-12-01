@@ -15,7 +15,6 @@ st.set_page_config(
 st.title("📰 Fake News Detection System")
 st.write("Analyze a news article using our fine-tuned DistilBERT model.")
 
-# Replace this with your GitHub Release asset download URL
 MODEL_URL = "https://github.com/PrernaAggarwal/fake-news-detection/releases/download/v1.0/best_distilbert.zip"
 
 MODEL_DIR = "best_distilbert"
@@ -60,7 +59,7 @@ if st.button("Analyze News", use_container_width=True):
             max_length=256
         )
 
-            with torch.no_grad():
+        with torch.no_grad():
             outputs = model(**inputs)
             probabilities = torch.softmax(outputs.logits, dim=1)[0]
 
