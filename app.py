@@ -61,19 +61,15 @@ if st.button("Analyze News", use_container_width=True):
         )
 
         with torch.no_grad():
-            outputs = model(**inputs)
-            probabilities = torch.softmax(outputs.logits, dim=1)[0]
+    outputs = model(**inputs)
+    probabilities = torch.softmax(outputs.logits, dim=1)[0]
 
-        prediction = torch.argmax(probabilities).item()
-        confidence = probabilities[prediction].item() * 100
+prediction = torch.argmax(probabilities).item()
+confidence = probabilities[prediction].item() * 100
 
-        if prediction == 0:
-            st.error("Prediction: FAKE NEWS")
-        else:
-            st.success("Prediction: REAL NEWS")
+if prediction == 0:
+    st.error("Prediction: FAKE NEWS")
+else:
+    st.success("Prediction: REAL NEWS")
 
-        st.metric("Model confidence", f"{confidence:.2f}%")
-        st.caption(
-            "This is an AI-generated prediction, not a guarantee "
-            "that the article is true or false."
-        )
+st.metric("Model confidence", f"{confidence:.2f}%")
